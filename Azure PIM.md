@@ -62,17 +62,17 @@ Create a role-assignable SOC administrators group, add a test user as an active 
 
 In the Microsoft Entra admin center, go to **Identity → Groups → All groups → New group**. Create a **Security** group named `SOC-Security-Admins` and enable **Microsoft Entra roles can be assigned to the group** during creation.
 
+<img width="1637" height="867" alt="AzureAD_CreateGroup_Step-1" src="https://github.com/user-attachments/assets/0fe7a4e5-7a9a-4a9f-ba5c-1a1001864b1d" />
 <img width="1637" height="862" alt="AzureAD_CreateGroup_Step-3" src="https://github.com/user-attachments/assets/97984e5d-5379-47dd-9a4b-136318a0f151" />
 <img width="1641" height="866" alt="AzureAD_CreateGroup_Step-2" src="https://github.com/user-attachments/assets/fa37af18-2501-4822-8fe7-a332d1b3490d" />
-<img width="1637" height="867" alt="AzureAD_CreateGroup_Step-1" src="https://github.com/user-attachments/assets/0fe7a4e5-7a9a-4a9f-ba5c-1a1001864b1d" />
-
 
 Role-assignable status is a creation-time setting; an existing group cannot simply be converted later. Use assigned membership and follow Microsoft's current role-assignable group requirements.
 
 ### Step 2: Add the test administrator as an active member
 
 Open `SOC-Security-Admins`, go to **Members**, and add the test user Aman as an active member. Do not assign Aman the Security Administrator role directly; that would bypass the group-based role activation being tested.
-<img width="1659" height="873" alt="AzureAD_CreateGroup_Step-9" src="https://github.com/user-attachments/assets/272b89ca-c9fe-465e-b7a6-f121b7beda2f" />
+<img width="1665" height="870" alt="AzureAD_CreateGroup_Step-10" src="https://github.com/user-attachments/assets/08150249-1568-4b98-9240-79aa69f63e7e" />
+
 
 
 ### Step 3: Make the group's role assignment eligible
