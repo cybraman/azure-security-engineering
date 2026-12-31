@@ -146,7 +146,9 @@ Expected results are subject to the role's supported actions and account restric
 <img width="1665" height="860" alt="AzureAD_AU_Step-12" src="https://github.com/user-attachments/assets/a885b16f-9c9c-443e-9c8c-9d40a7c64197" />
 <img width="1664" height="865" alt="AzureAD_AU_Step-13" src="https://github.com/user-attachments/assets/fb77adc2-761c-4522-b8d3-373a85244ef0" />
 <img width="1668" height="870" alt="AzureAD_AU_Step-14" src="https://github.com/user-attachments/assets/9014e7af-aff3-4b1f-a366-943c59de795e" />
-<img width="1920" height="891" alt="AzureAD_AU_Step-15" src="https://github.com/user-attachments/assets/7b11d963-6d42-4ca5-b37d-c9754b987137" />
+<img width="1920" height="891" alt="AzureAD_AU_Step-15" src="https://github.com/user-attachments/assets/7b11d963-6d42-4ca5-b37d-c9754b987137" /><img width="1920" 
+<img width="1920" height="916" alt="AzureAD_AU_Step-16" src="https://github.com/user-attachments/assets/4b940945-a56b-48d0-9ab1-88cf7a5a6b2e" />
+<img width="1920" height="918" alt="AzureAD_AU_Step-17" src="https://github.com/user-attachments/assets/0480e6af-0b9d-49f4-b936-e36adb8eeebd" />
 
 ## 4. Key Takeaways
 
