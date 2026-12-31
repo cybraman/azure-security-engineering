@@ -62,15 +62,26 @@ Create a role-assignable SOC administrators group, add a test user as an active 
 
 In the Microsoft Entra admin center, go to **Identity → Groups → All groups → New group**. Create a **Security** group named `SOC-Security-Admins` and enable **Microsoft Entra roles can be assigned to the group** during creation.
 
+<img width="1637" height="862" alt="AzureAD_CreateGroup_Step-3" src="https://github.com/user-attachments/assets/97984e5d-5379-47dd-9a4b-136318a0f151" />
+<img width="1641" height="866" alt="AzureAD_CreateGroup_Step-2" src="https://github.com/user-attachments/assets/fa37af18-2501-4822-8fe7-a332d1b3490d" />
+<img width="1637" height="867" alt="AzureAD_CreateGroup_Step-1" src="https://github.com/user-attachments/assets/0fe7a4e5-7a9a-4a9f-ba5c-1a1001864b1d" />
+
+
 Role-assignable status is a creation-time setting; an existing group cannot simply be converted later. Use assigned membership and follow Microsoft's current role-assignable group requirements.
 
 ### Step 2: Add the test administrator as an active member
 
 Open `SOC-Security-Admins`, go to **Members**, and add the test user Aman as an active member. Do not assign Aman the Security Administrator role directly; that would bypass the group-based role activation being tested.
+<img width="1659" height="873" alt="AzureAD_CreateGroup_Step-9" src="https://github.com/user-attachments/assets/272b89ca-c9fe-465e-b7a6-f121b7beda2f" />
+
 
 ### Step 3: Make the group's role assignment eligible
 
 Open **Privileged Identity Management → Microsoft Entra roles → Assignments** (the exact navigation labels may change). Add an assignment for the **Security Administrator** role, select `SOC-Security-Admins` as the assignee, and configure the role assignment as **Eligible**. Set the approved activation duration and any required MFA, justification, or approval controls.
+
+<img width="1665" height="870" alt="AzureAD_CreateGroup_Step-7" src="https://github.com/user-attachments/assets/f52228eb-02ba-4332-8aef-9343488ad201" />
+<img width="1666" height="870" alt="AzureAD_CreateGroup_Step-8" src="https://github.com/user-attachments/assets/ca2f281f-36db-427e-9361-980edd5948db" />
+<img width="1659" height="873" alt="AzureAD_CreateGroup_Step-9" src="https://github.com/user-attachments/assets/f8873022-b632-4bb9-b305-8d3a153edc72" />
 
 Confirm the role is assigned to the group, not directly to Aman. Do not leave an unintended active role assignment in place.
 
@@ -79,6 +90,14 @@ Confirm the role is assigned to the group, not directly to Aman. Do not leave an
 Sign in as the test user and use **Privileged Identity Management → My roles → Microsoft Entra roles** to locate the eligible group role assignment. Activate it with the configured requirements. Verify the assignment's status and expiration, then test only an approved, low-risk action in the lab.
 
 When the activation period ends, verify that the role assignment returns to an inactive/eligible state and that the test user no longer has the role permissions through this group. Allow for service-specific propagation and do not treat a delayed UI update alone as proof that access remains active.
+
+<img width="1916" height="915" alt="AzureAD_CreateGroup_Step-11" src="https://github.com/user-attachments/assets/8882b981-e2a9-4823-8fdc-51dbba217eff" />
+<img width="1909" height="911" alt="AzureAD_CreateGroup_Step-12" src="https://github.com/user-attachments/assets/39b61780-3938-47cb-9b84-f15b724b2741" />
+<img width="1920" height="869" alt="AzureAD_CreateGroup_Step-13" src="https://github.com/user-attachments/assets/0d1e5eef-bcd1-44eb-822b-cc9b3c2518b6" />
+<img width="1920" height="914" alt="AzureAD_CreateGroup_Step-14" src="https://github.com/user-attachments/assets/ef7621cf-d36a-4f9b-a19b-96602984f311" />
+<img width="1920" height="916" alt="AzureAD_CreateGroup_Step-15" src="https://github.com/user-attachments/assets/dba7e5fd-af9b-43af-9105-76e6667e08f1" />
+<img width="1920" height="916" alt="AzureAD_CreateGroup_Step-16" src="https://github.com/user-attachments/assets/52a0cad5-deb0-4b6e-a1aa-95a2d099d55a" />
+
 
 ### Step 5: Compare with PIM for Groups
 
