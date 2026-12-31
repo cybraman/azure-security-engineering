@@ -94,9 +94,16 @@ In the Microsoft Entra admin center, go to **Microsoft Entra ID → Groups → A
 
 Add the appropriate test users to each group. These groups are for organization and supported access assignments; they do not themselves establish administrative scope.
 
+<img width="1666" height="871" alt="AzureAD_AU_Step-4" src="https://github.com/user-attachments/assets/374c2350-f6f1-481b-9dab-50b01f7a7203" />
+
+
 ### Step 2: Create Administrative Units
 
 Go to **Microsoft Entra ID → Roles & admins → Administrative units → Add**. Create `AU-India` and `AU-USA`, and add suitable descriptions. Leave **Restricted management** disabled for this exercise.
+
+<img width="1665" height="870" alt="AzureAD_AU_Step-1 - Copy" src="https://github.com/user-attachments/assets/52dcffa6-d5e0-45eb-a221-a39003e63610" />
+<img width="1663" height="869" alt="AzureAD_AU_Step-2" src="https://github.com/user-attachments/assets/99d81e20-5b8d-434b-a7a0-3c2c66b84393" />
+<img width="1668" height="869" alt="AzureAD_AU_Step-3" src="https://github.com/user-attachments/assets/869d1304-fe75-4aa3-a084-d98bc814eb80" />
 
 ### Step 3: Add users to the AUs
 
@@ -104,11 +111,19 @@ Open `AU-India`, go to **Members**, choose **Add members**, and add each India t
 
 Group membership and AU membership are separate. Adding employees to `India-Employees` or `USA-Employees` does not, by itself, add those users to the corresponding AU.
 
+<img width="1669" height="868" alt="AzureAD_AU_Step-5" src="https://github.com/user-attachments/assets/d50d8aa1-b448-4da6-ae31-7c8cd2e4656a" />
+<img width="1668" height="866" alt="AzureAD_AU_Step-6" src="https://github.com/user-attachments/assets/2ea99e59-f710-4f50-9994-41e3e9e391ad" />
+<img width="1667" height="871" alt="AzureAD_AU_Step-7" src="https://github.com/user-attachments/assets/9363364d-fd4a-486d-87f6-bebcd8cd80bb" />
+
 ### Step 4: Assign scoped administrator roles
 
 For `AU-India`, open **Roles and administrators**, select **User Administrator**, choose **Add assignments**, select the India IT administrator account, and assign the role at the AU scope. Repeat for `AU-USA` with the USA IT administrator account.
 
 Use separate, non-privileged administrator test accounts. The scope limits supported operations; it does not mean every action or every user property is manageable. Role permissions, target account protections, licensing, and the specific operation can affect the result.
+
+<img width="1666" height="873" alt="AzureAD_AU_Step-8" src="https://github.com/user-attachments/assets/20149367-bf80-4078-a995-6a3c7b69b7cf" />
+<img width="1666" height="782" alt="AzureAD_AU_Step-9" src="https://github.com/user-attachments/assets/f6afe7b4-56dd-45b5-affa-e6566018d322" />
+<img width="1672" height="870" alt="AzureAD_AU_Step-10" src="https://github.com/user-attachments/assets/c03e44b3-cd50-48ec-a735-fd82f201e1ae" />
 
 ### Step 5: Test with the regional administrator accounts
 
@@ -126,6 +141,12 @@ Sign in separately as each regional administrator and test with the lab users. R
 | USA IT administrator | Update an India test user's properties | Denied by the AU scope |
 
 Expected results are subject to the role's supported actions and account restrictions. If an allowed test is denied, check role assignment scope, AU membership, the exact property or operation, and any restrictions on the target account. Avoid treating one successful operation as proof that all administrative actions are supported.
+
+<img width="1669" height="870" alt="AzureAD_AU_Step-11" src="https://github.com/user-attachments/assets/94c17c5b-c900-49e3-981e-b2a9ac20d26b" />
+<img width="1665" height="860" alt="AzureAD_AU_Step-12" src="https://github.com/user-attachments/assets/a885b16f-9c9c-443e-9c8c-9d40a7c64197" />
+<img width="1664" height="865" alt="AzureAD_AU_Step-13" src="https://github.com/user-attachments/assets/fb77adc2-761c-4522-b8d3-373a85244ef0" />
+<img width="1668" height="870" alt="AzureAD_AU_Step-14" src="https://github.com/user-attachments/assets/9014e7af-aff3-4b1f-a366-943c59de795e" />
+<img width="1920" height="891" alt="AzureAD_AU_Step-15" src="https://github.com/user-attachments/assets/7b11d963-6d42-4ca5-b37d-c9754b987137" />
 
 ## 4. Key Takeaways
 
