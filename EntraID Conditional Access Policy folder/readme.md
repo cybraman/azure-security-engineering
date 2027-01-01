@@ -23,8 +23,9 @@ Step 1: Navigate to Conditional Access
 2. Navigate to Entra ID.
 ![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-1)
 3. Select Conditional Access.
-![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-1)
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-2)
 4. Click Named locations under the Conditional Access section.
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-3)
 
 Step 2: Configure a Named Location for the USA
 1. Select + IP ranges location.
@@ -35,11 +36,13 @@ Step 2: Configure a Named Location for the USA
 4. Select United States from the country list.
 5. Enable Include unknown countries/regions only if your policy objective is to explicitly include unknown locations in the blocked category. For this lab, leave it unchecked.
 6. Click Create.
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-4)
 
 Step 3: Create a Conditional Access Policy
 1. Navigate back to Conditional Access.
 2. Select Policies.
 3. Click + New policy.
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-5)
 4. Enter the following policy name:
 CA - Allow Authentication from USA Only
 
@@ -49,11 +52,17 @@ Step 4: Configure Users and Groups
 
 Recommendation: For the initial lab, use a dedicated test group instead of applying the policy to all users.
 
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-6)
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-7)
+
 Step 5: Configure Target Resources
 1. Navigate to Target resources (previously called Cloud apps or actions).
 2. Select Resources (formerly cloud apps).
 3. Choose All resources to apply the policy across supported resources.
+
 For a controlled lab, you can initially select Office 365 or Microsoft 365 instead.
+
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-8)
 
 Step 6: Configure Network Conditions
 1. Navigate to Network or Conditions → Locations, depending on the portal experience.
@@ -66,10 +75,15 @@ Configuration logic:
 - USA: Excluded from the policy's location condition, so this policy does not block authentication from the USA.
 - All other locations: Included in the policy's location condition, so the block control applies.
 
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-9)
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-10)
+
 Step 7: Configure Access Controls
 1. Navigate to Access controls → Grant.
 2. Select Block access.
 3. Click Select.
+
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-11)
 
 Step 8: Enable the Policy
 Under Enable policy, select:
@@ -77,18 +91,23 @@ Under Enable policy, select:
 - On: Enable the policy after successful testing.
   
 Click Create.
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-12)
 
 Expected configuration
 The policy should now block authentication requests from locations outside the United States while allowing requests originating from the USA, subject to other applicable Conditional Access policies.
 
-Step 1: Disable Security Defaults
-1. Open the Microsoft Entra Admin Center.
-2. Navigate to Entra ID → Overview → Properties.
-3. Scroll down and select Manage security defaults.
-4. Change Security defaults from Enabled to Disabled.
-5. Select an appropriate reason, such as:
-   - My organization is planning to use Conditional Access policies.
-6. Click Save.
+When I clicked Create to create the Conditional Access policy, Microsoft Entra displayed an error indicating that Security Defaults must be disabled before configuring Conditional Access policies.
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-13)
+
+To resolve this issue, I performed the following steps:
+1. Opened the Microsoft Entra Admin Center.
+2. Navigated to Entra ID → Overview → Properties.
+3. Scrolled down and selected Manage security defaults.
+4. Changed Security defaults from Enabled to Disabled.
+5. Selected the reason: My organization is planning to use Conditional Access policies.
+6. Clicked Save to apply the changes.
+
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-14)
 
 Step 9: Conditional Access Policy Validation
 To validate the configured policy, I performed a sign-in test using a user belonging to the USA Employees group.
@@ -99,8 +118,12 @@ Test Details:
 - Sign-in Location: India
 - Expected Result: Access Blocked
 - Observed Result: Access Successfully Blocked
+- 
 Validation:
 Reviewed the authentication event under Microsoft Entra ID → Monitoring & health → Sign-in logs and verified the IP address, geographical location, Conditional Access policy evaluation, and sign-in result.
+
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-15)
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-16)
 
 Step 10: Lab Results and Observations
 Successfully validated
