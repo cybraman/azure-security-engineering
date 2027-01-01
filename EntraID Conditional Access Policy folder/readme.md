@@ -18,13 +18,16 @@ Before starting the lab, ensure you have:
 Portal: Microsoft Entra Admin Center
 
 3. Lab Configuration
+
 Step 1: Navigate to Conditional Access
+
 1. Sign in to the Microsoft Entra admin center.
 2. Navigate to Entra ID.
-![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-1.png)
 3. Select Conditional Access.
-![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-2.png)
 4. Click Named locations under the Conditional Access section.
+
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-1.png)
+![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-2.png)
 ![Conditional Access Policy](Screenshots/Entra_ConditionalAcess_Policy_Step-3.png)
 
 Step 2: Configure a Named Location for the USA
