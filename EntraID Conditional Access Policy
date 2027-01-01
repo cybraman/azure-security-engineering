@@ -1,0 +1,27 @@
+Lab Exercise: Configure Microsoft Entra Conditional Access Policy to Allow Authentication from the USA Only
+Hands-on Lab
+ Beginner–Intermediate
+
+1. Lab Overview
+Objective: Configure a Microsoft Entra Conditional Access Policy that allows users to authenticate only from the United States (USA) and blocks authentication requests originating from all other geographical locations.
+
+Scenario:
+
+An organization wants to restrict access to Microsoft 365 and other cloud applications so that users can authenticate only when accessing services from the United States. Authentication requests originating from outside the USA should be blocked automatically through Conditional Access.
+2. Prerequisites
+Before starting the lab, ensure you have:
+- Microsoft Entra ID tenant.
+- An account with Conditional Access Administrator or Global Administrator permissions.
+- Microsoft Entra ID P1 or P2 licensing.
+- Access to the Microsoft Entra admin center.
+- A test user account for validating the policy.
+Portal: Microsoft Entra Admin Center
+
+3. Lab Configuration
+Step 1: Navigate to Conditional Access
+1. Sign in to the Microsoft Entra admin center.
+2. Navigate to Entra ID.
+
+3. Select Conditional Access.
+
+4. Click Named locations under the Conditional Access section.
