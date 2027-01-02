@@ -58,7 +58,8 @@ Create a role-assignable SOC administrators group, add a test user as an active 
 - Review role permissions before assigning Security Administrator; it is a privileged directory role.
 - Configure MFA, justification, approval where appropriate, and a short activation duration according to the lab's policy.
 
-### Step 1: Create a role-assignable security group
+<details>
+<summary>Task 1: Create a role-assignable security group</summary>
 
 In the Microsoft Entra admin center, go to **Identity → Groups → All groups → New group**. Create a **Security** group named `SOC-Security-Admins` and enable **Microsoft Entra roles can be assigned to the group** during creation.
 
@@ -68,14 +69,20 @@ In the Microsoft Entra admin center, go to **Identity → Groups → All groups 
 
 Role-assignable status is a creation-time setting; an existing group cannot simply be converted later. Use assigned membership and follow Microsoft's current role-assignable group requirements.
 
-### Step 2: Add the test administrator as an active member
+</details>
+
+<details>
+<summary>Task 2: Add the test administrator as an active member</summary>
 
 Open `SOC-Security-Admins`, go to **Members**, and add the test user Aman as an active member. Do not assign Aman the Security Administrator role directly; that would bypass the group-based role activation being tested.
 <img width="1665" height="870" alt="AzureAD_CreateGroup_Step-10" src="https://github.com/user-attachments/assets/08150249-1568-4b98-9240-79aa69f63e7e" />
 
 
 
-### Step 3: Make the group's role assignment eligible
+</details>
+
+<details>
+<summary>Task 3: Make the group's role assignment eligible</summary>
 
 Open **Privileged Identity Management → Microsoft Entra roles → Assignments** (the exact navigation labels may change). Add an assignment for the **Security Administrator** role, select `SOC-Security-Admins` as the assignee, and configure the role assignment as **Eligible**. Set the approved activation duration and any required MFA, justification, or approval controls.
 
@@ -85,7 +92,10 @@ Open **Privileged Identity Management → Microsoft Entra roles → Assignments*
 
 Confirm the role is assigned to the group, not directly to Aman. Do not leave an unintended active role assignment in place.
 
-### Step 4: Activate and verify
+</details>
+
+<details>
+<summary>Task 4: Activate and verify</summary>
 
 Sign in as the test user and use **Privileged Identity Management → My roles → Microsoft Entra roles** to locate the eligible group role assignment. Activate it with the configured requirements. Verify the assignment's status and expiration, then test only an approved, low-risk action in the lab.
 
@@ -99,11 +109,16 @@ When the activation period ends, verify that the role assignment returns to an i
 <img width="1920" height="916" alt="AzureAD_CreateGroup_Step-16" src="https://github.com/user-attachments/assets/52a0cad5-deb0-4b6e-a1aa-95a2d099d55a" />
 
 
-### Step 5: Compare with PIM for Groups
+</details>
+
+<details>
+<summary>Task 5: Compare with PIM for Groups</summary>
 
 For learning purposes, inspect **Privileged Identity Management → Groups** and compare the membership assignment with the role assignment shown under **Microsoft Entra roles**. Optionally, in a separate test configuration, make Aman eligible for group membership while keeping the group's role active. Observe that activating group membership and activating the group's role are separate operations.
 
 Do not leave both test configurations active unintentionally. Clean up temporary assignments and test group membership after recording results.
+
+</details>
 
 ## 4. Verification matrix
 
@@ -133,6 +148,10 @@ Role availability and resource access can depend on directory role permissions, 
 - A role-assignable group can centralize a role assignment for its members, but the role and group must be configured appropriately.
 - Use least privilege, time-bound activation, strong authentication, approval where warranted, and audit review.
 - Verify both the assignment state and the actual supported operation; `Active` in one PIM blade does not mean every other privilege layer is active.
+
+## Conclusion
+
+PIM for Groups and PIM for Microsoft Entra roles govern separate assignment layers. Designing and testing those layers independently makes just-in-time access clearer to administrators and easier to audit.
 
 ## Lab Status
 
