@@ -6,43 +6,6 @@ Microsoft Entra Privileged Identity Management (PIM) supports just-in-time (JIT)
 
 This lab uses a fictional SOC administrator group to illustrate how PIM for Groups and PIM for Microsoft Entra roles can work together. It is designed as a conceptual and hands-on supplement for SC-500 preparation. Perform the exercise in a test tenant with test accounts.
 
-## 1. Two privilege layers
-
-Assume TechCorp has a role-assignable security group named `SOC-Security-Admins`, a user named Aman, and the Microsoft Entra **Security Administrator** role.
-
-| PIM feature | Assignment being controlled | What Active and Eligible mean |
-|---|---|---|
-| **PIM for Groups** | A user's membership or ownership in a group | Active means membership or ownership is currently in effect. Eligible means the user or owner can activate it, subject to the configured requirements. |
-| **PIM for Microsoft Entra roles** | A user or role-assignable group's directory role assignment | Active means the role assignment is currently in effect. Eligible means the role assignment can be activated, subject to the configured requirements. |
-
-**Group-membership eligibility is not role eligibility.** A user can be eligible for group membership while the group has an active role assignment. Or, the user can be an active group member while the group's role assignment is eligible. Activating one assignment does not automatically activate the other.
-
-## 2. How the layers combine
-
-### Model A: Eligible group membership, active role on the group
-
-1. Aman is an **Eligible member** of `SOC-Security-Admins` in PIM for Groups.
-2. The group has an **Active** Security Administrator role assignment.
-3. Aman activates group membership.
-4. Aman becomes an active member of the group and can receive the permissions of its active role assignment, subject to applicable role and account restrictions.
-
-Here, the user activates **membership**. The group's role was already active.
-
-### Model B: Active group membership, eligible role on the group
-
-1. Aman is an **Active member** of `SOC-Security-Admins`.
-2. The group has an **Eligible** Security Administrator role assignment in PIM for Microsoft Entra roles.
-3. Aman activates the group's role assignment through the role PIM experience.
-4. The role assignment becomes active for its configured activation period, making the group members' role permissions available, subject to applicable role and account restrictions.
-
-Here, the user activates the **role assignment**. Group membership was already active.
-
-### Typical privileged-group pattern
-
-A common design is to keep approved administrators as active members of a role-assignable group and make the group's directory role assignment eligible. Administrators then activate the role when they need it. Microsoft describes this pattern as useful for reducing permission propagation delays for some workloads, including Exchange and SharePoint; validate current service behavior and requirements for your tenant and workload.
-
-This is not the only valid pattern. Choose which layer to make eligible based on the access boundary, activation experience, service support, and operational requirements. Avoid making a user's group membership and the group's role eligible without being clear about the activation sequence and dependencies.
-
 ## 3. Hands-on lab: JIT Security Administrator access
 
 ### Objective
