@@ -72,6 +72,12 @@ Managing a group object and managing the users inside that group are separate op
 
 Create employee groups and regional AUs for India and the USA, add test users to the appropriate groups and AUs, and delegate supported user-administration tasks to separate regional administrator accounts.
 
+### Prerequisites and safeguards
+
+- Use a non-production Microsoft Entra tenant and dedicated test accounts.
+- Use an account authorized to create groups and Administrative Units and assign the required directory roles.
+- Keep the Restricted Management Administrative Unit option disabled for this lab; it has additional behavior and requirements.
+
 ### Expected architecture
 
 **TechCorp tenant**
@@ -81,9 +87,10 @@ Create employee groups and regional AUs for India and the USA, add test users to
 - `AU-India` — India test users and an AU-scoped User Administrator assignment for the India IT administrator
 - `AU-USA` — USA test users and an AU-scoped User Administrator assignment for the USA IT administrator
 
-> Use dedicated test accounts in a non-production tenant where possible. Do not use privileged production accounts or real employee accounts for this exercise. Keep the Restricted Management Administrative Unit option disabled for this lab; restricted management AUs have additional behavior and requirements.
+> Do not use privileged production accounts or real employee accounts for this exercise.
 
-### Step 1: Create security groups
+<details>
+<summary>Task 1: Create security groups</summary>
 
 In the Microsoft Entra admin center, go to **Microsoft Entra ID → Groups → All groups → New group**. Create these security groups:
 
@@ -97,7 +104,10 @@ Add the appropriate test users to each group. These groups are for organization 
 <img width="1666" height="871" alt="AzureAD_AU_Step-4" src="https://github.com/user-attachments/assets/374c2350-f6f1-481b-9dab-50b01f7a7203" />
 
 
-### Step 2: Create Administrative Units
+</details>
+
+<details>
+<summary>Task 2: Create Administrative Units</summary>
 
 Go to **Microsoft Entra ID → Roles & admins → Administrative units → Add**. Create `AU-India` and `AU-USA`, and add suitable descriptions. Leave **Restricted management** disabled for this exercise.
 
@@ -105,7 +115,10 @@ Go to **Microsoft Entra ID → Roles & admins → Administrative units → Add**
 <img width="1663" height="869" alt="AzureAD_AU_Step-2" src="https://github.com/user-attachments/assets/99d81e20-5b8d-434b-a7a0-3c2c66b84393" />
 <img width="1668" height="869" alt="AzureAD_AU_Step-3" src="https://github.com/user-attachments/assets/869d1304-fe75-4aa3-a084-d98bc814eb80" />
 
-### Step 3: Add users to the AUs
+</details>
+
+<details>
+<summary>Task 3: Add users to the AUs</summary>
 
 Open `AU-India`, go to **Members**, choose **Add members**, and add each India test user individually. Repeat for `AU-USA` with the USA test users.
 
@@ -115,7 +128,10 @@ Group membership and AU membership are separate. Adding employees to `India-Empl
 <img width="1668" height="866" alt="AzureAD_AU_Step-6" src="https://github.com/user-attachments/assets/2ea99e59-f710-4f50-9994-41e3e9e391ad" />
 <img width="1667" height="871" alt="AzureAD_AU_Step-7" src="https://github.com/user-attachments/assets/9363364d-fd4a-486d-87f6-bebcd8cd80bb" />
 
-### Step 4: Assign scoped administrator roles
+</details>
+
+<details>
+<summary>Task 4: Assign scoped administrator roles</summary>
 
 For `AU-India`, open **Roles and administrators**, select **User Administrator**, choose **Add assignments**, select the India IT administrator account, and assign the role at the AU scope. Repeat for `AU-USA` with the USA IT administrator account.
 
@@ -125,7 +141,10 @@ Use separate, non-privileged administrator test accounts. The scope limits suppo
 <img width="1666" height="782" alt="AzureAD_AU_Step-9" src="https://github.com/user-attachments/assets/f6afe7b4-56dd-45b5-affa-e6566018d322" />
 <img width="1672" height="870" alt="AzureAD_AU_Step-10" src="https://github.com/user-attachments/assets/c03e44b3-cd50-48ec-a735-fd82f201e1ae" />
 
-### Step 5: Test with the regional administrator accounts
+</details>
+
+<details>
+<summary>Task 5: Test with the regional administrator accounts</summary>
 
 Sign in separately as each regional administrator and test with the lab users. Record the actual result and any error or limitation.
 
@@ -150,6 +169,8 @@ Expected results are subject to the role's supported actions and account restric
 <img width="1920" height="916" alt="AzureAD_AU_Step-16" src="https://github.com/user-attachments/assets/4b940945-a56b-48d0-9ab1-88cf7a5a6b2e" />
 <img width="1920" height="918" alt="AzureAD_AU_Step-17" src="https://github.com/user-attachments/assets/0480e6af-0b9d-49f4-b936-e36adb8eeebd" />
 
+</details>
+
 ## 4. Key Takeaways
 
 | Feature | Primary purpose |
@@ -170,5 +191,9 @@ Groups help manage **who gets access to what**. Administrative Units help contro
 - [ ] Assigned AU-scoped User Administrator roles to the regional administrator accounts.
 - [ ] Tested in-scope and out-of-scope operations using separate accounts.
 - [ ] Recorded results, errors, and observations.
+
+## Conclusion
+
+Groups help organize users and manage supported resource access, while Administrative Units scope supported administrative tasks. Validate both the role's permissions and AU boundaries with dedicated test accounts before using a similar design in production.
 
 *Learning by building. Securing by understanding. Documenting every step.*
