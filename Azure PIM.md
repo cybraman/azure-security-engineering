@@ -6,13 +6,11 @@ Microsoft Entra Privileged Identity Management (PIM) supports just-in-time (JIT)
 
 This lab uses a fictional SOC administrator group to illustrate how PIM for Groups and PIM for Microsoft Entra roles can work together. It is designed as a conceptual and hands-on supplement for SC-500 preparation. Perform the exercise in a test tenant with test accounts.
 
-## 3. Hands-on lab: JIT Security Administrator access
-
-### Objective
+## Scenario
 
 Create a role-assignable SOC administrators group, add a test user as an active member, configure an eligible Security Administrator assignment for the group, and verify that the role is available only after activation.
 
-### Prerequisites and safeguards
+### Prerequisites
 
 - Use a non-production Microsoft Entra tenant and dedicated test accounts.
 - Confirm the tenant has the licenses required for PIM and role-assignable groups under Microsoft's current licensing terms.
