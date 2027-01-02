@@ -181,19 +181,3 @@ Expected results are subject to the role's supported actions and account restric
 | AU-scoped role assignments | Apply supported role permissions within an AU boundary |
 
 Groups help manage **who gets access to what**. Administrative Units help control **who can administer which objects**. Role assignments determine **what administrative actions are permitted**. Use all three deliberately and verify the resulting access with separate test accounts.
-
-## Lab Status
-
-- [ ] Created India and USA security groups.
-- [ ] Added test employees to their respective groups.
-- [ ] Created India and USA Administrative Units.
-- [ ] Added test users individually to their respective AUs.
-- [ ] Assigned AU-scoped User Administrator roles to the regional administrator accounts.
-- [ ] Tested in-scope and out-of-scope operations using separate accounts.
-- [ ] Recorded results, errors, and observations.
-
-## Conclusion
-
-Groups help organize users and manage supported resource access, while Administrative Units scope supported administrative tasks. Validate both the role's permissions and AU boundaries with dedicated test accounts before using a similar design in production.
-
-*Learning by building. Securing by understanding. Documenting every step.*
