@@ -74,7 +74,7 @@ Role-assignable status is a creation-time setting; an existing group cannot simp
 <details>
 <summary>Task 2: Add the test administrator as an active member</summary>
 
-Open `SOC-Security-Admins`, go to **Members**, and add the test user Aman as an active member. Do not assign Aman the Security Administrator role directly; that would bypass the group-based role activation being tested.
+Open `CA-PriviligedUsers` group, go to **Members**, and add the test user Alice as an active member. Do not assign Alice the Security Administrator role directly; that would bypass the group-based role activation being tested.
 <img width="1665" height="870" alt="AzureAD_CreateGroup_Step-10" src="https://github.com/user-attachments/assets/08150249-1568-4b98-9240-79aa69f63e7e" />
 
 
@@ -84,13 +84,13 @@ Open `SOC-Security-Admins`, go to **Members**, and add the test user Aman as an 
 <details>
 <summary>Task 3: Make the group's role assignment eligible</summary>
 
-Open **Privileged Identity Management → Microsoft Entra roles → Assignments** (the exact navigation labels may change). Add an assignment for the **Security Administrator** role, select `SOC-Security-Admins` as the assignee, and configure the role assignment as **Eligible**. Set the approved activation duration and any required MFA, justification, or approval controls.
+Open **Privileged Identity Management → Microsoft Entra roles → Assignments** (the exact navigation labels may change). Add an assignment for the **Security Administrator** role, select `CA-PriviligedUsers` group as the assignee, and configure the role assignment as **Eligible**. Set the approved activation duration and any required MFA, justification, or approval controls.
 
 <img width="1665" height="870" alt="AzureAD_CreateGroup_Step-7" src="https://github.com/user-attachments/assets/f52228eb-02ba-4332-8aef-9343488ad201" />
 <img width="1666" height="870" alt="AzureAD_CreateGroup_Step-8" src="https://github.com/user-attachments/assets/ca2f281f-36db-427e-9361-980edd5948db" />
 <img width="1659" height="873" alt="AzureAD_CreateGroup_Step-9" src="https://github.com/user-attachments/assets/f8873022-b632-4bb9-b305-8d3a153edc72" />
 
-Confirm the role is assigned to the group, not directly to Aman. Do not leave an unintended active role assignment in place.
+Confirm the role is assigned to the group, not directly to Alice. Do not leave an unintended active role assignment in place.
 
 </details>
 
@@ -152,16 +152,6 @@ Role availability and resource access can depend on directory role permissions, 
 ## Conclusion
 
 PIM for Groups and PIM for Microsoft Entra roles govern separate assignment layers. Designing and testing those layers independently makes just-in-time access clearer to administrators and easier to audit.
-
-## Lab Status
-
-- [ ] Created `SOC-Security-Admins` as a role-assignable security group.
-- [ ] Added the test administrator as an active group member.
-- [ ] Configured an eligible Security Administrator role assignment for the group.
-- [ ] Set activation controls and a limited duration.
-- [ ] Activated the role as the test user and verified the assignment state.
-- [ ] Confirmed there is no unintended direct role assignment.
-- [ ] Reviewed audit records and cleaned up temporary lab assignments.
 
 ## Microsoft Learn
 
