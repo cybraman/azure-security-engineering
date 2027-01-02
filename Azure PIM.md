@@ -33,7 +33,7 @@ Role-assignable status is a creation-time setting; an existing group cannot simp
 </details>
 
 <details>
-<summary>## Task 2: Add the test administrator as an active member</summary>
+## <summary>Task 2: Add the test administrator as an active member</summary>
 
 Open `CA-PriviligedUsers` group, go to **Members**, and add the test user Alice as an active member. Do not assign Alice the Security Administrator role directly; that would bypass the group-based role activation being tested.
 <img width="1665" height="870" alt="AzureAD_CreateGroup_Step-10" src="https://github.com/user-attachments/assets/08150249-1568-4b98-9240-79aa69f63e7e" />
