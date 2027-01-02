@@ -81,24 +81,6 @@ Do not leave both test configurations active unintentionally. Clean up temporary
 
 </details>
 
-## 4. Verification matrix
-
-| Scenario | Membership in group | Group's Security Administrator assignment | What must be activated? |
-|---|---|---|---|
-| Model A | Eligible for Aman | Active | Group membership |
-| Model B (lab) | Active for Aman | Eligible | Group role assignment |
-| Both layers eligible | Eligible for Aman | Eligible | Both layers, in the configured sequence; validate tenant and service behavior |
-
-For Model B, record:
-
-| Check | Expected observation |
-|---|---|
-| Before role activation | Aman is an active group member; the group's role is eligible, not active |
-| After successful activation | The group's role assignment is active for its configured duration |
-| At expiration | The role assignment is no longer active; eligible access may be activated again if still assigned |
-| Direct assignment check | Aman has no unintended direct Security Administrator assignment |
-| Audit check | Activation and assignment events are available in the relevant Entra audit/PIM records |
-
 Role availability and resource access can depend on directory role permissions, the target service, propagation, licensing, activation requirements, and account restrictions. Check current Microsoft documentation and tenant configuration when observed behavior differs.
 
 ## 5. Key takeaways
