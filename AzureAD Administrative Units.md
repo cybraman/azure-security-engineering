@@ -2,53 +2,21 @@
 
 ## Introduction
 
-Managing users and permissions in a growing organization quickly becomes complicated. Consider **TechCorp**, a company with 500 employees across several departments and locations. Groups make it easier to manage access for sets of users, while Administrative Units (AUs) let organizations delegate supported administrative tasks within defined boundaries.
-
-This guide explains the difference and walks through a small regional administration lab.
-
-## 1. Groups: Manage Access at Scale
-
-TechCorp has a Security Operations Center (SOC), HR, Finance, and IT teams. Rather than assigning supported access and permissions to each employee separately, TechCorp can organize people into groups.
-
-### Example: `SOC-Security-Team`
-
-| Member | Organizational role |
-|---|---|
-| Aman | SOC Analyst |
-| Rahul | SOC Analyst |
-| Priya | SOC Lead |
-
-After creating the security group and adding these employees, TechCorp can grant supported access to the group instead of repeating assignments for each person. Depending on the service and resource, group-based assignments can be used for:
-
-- **Microsoft Sentinel:** Assign supported workspace roles, commonly through Azure role-based access control (Azure RBAC).
-- **Azure resources:** Assign Azure RBAC roles at supported scopes such as a subscription or resource group.
-- **Microsoft 365 and other applications:** Manage access where the application supports group assignment.
-- **SharePoint:** Grant access to supported sites and resources.
-- **Microsoft Entra directory roles:** Assign a directory role to a role-assignable group when the group and tenant meet the applicable requirements.
-
-When a new SOC analyst joins, adding them to the group can grant the group's assigned access. Verify each service's group-assignment support and the scope of its assignment.
-
-> **Important:** Group membership alone does not grant administrative privileges. Permissions must be assigned, and the target service must support the assignment. Azure RBAC and Microsoft Entra directory roles are separate permission systems.
-
-## 2. Administrative Units: Delegate Administration
-
 TechCorp operates offices in India, the United States, and the United Kingdom. Each office has local IT staff, but the company does not want regional administrators to administer the entire tenant.
 
 An **Administrative Unit** is an organizational container in Microsoft Entra ID. It can define the scope for supported administrative role assignments over its included users, groups, or devices. The exact operations available depend on the assigned role and the object or property being managed.
 
-TechCorp creates three AUs:
+TechCorp creates two AUs:
 
 - `AU-India`
 - `AU-USA`
-- `AU-UK`
 
 ### Example AU membership
 
 | Administrative Unit | Example members |
 |---|---|
-| `AU-India` | Aman, Rahul, Priya |
-| `AU-USA` | John, Michael |
-| `AU-UK` | James, Oliver |
+| `AU-India` | Aarav, Meera, Rohan |
+| `AU-USA` | John, Alice, Emma |
 
 TechCorp assigns the **User Administrator** directory role to its India IT administrator at the scope of `AU-India`. The assignment allows supported user-administration operations for users in that AU, rather than granting tenant-wide authority. The corresponding regional administrator can receive an equivalent assignment scoped to their AU.
 
